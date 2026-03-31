@@ -1,0 +1,12 @@
+FROM alpine:3.18
+
+WORKDIR /app
+
+ENV APP_NAME=docksmith-demo
+ENV GREETING=Hello
+
+COPY app.sh /app/
+
+RUN /bin/sh -c "chmod +x /app/app.sh && echo 'Build complete'"
+
+CMD ["/bin/sh", "/app/app.sh"]
